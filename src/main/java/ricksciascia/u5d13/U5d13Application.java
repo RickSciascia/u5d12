@@ -3,6 +3,10 @@ package ricksciascia.u5d13;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import ricksciascia.u5d13.adapters.InfoAdapter;
+import ricksciascia.u5d13.chain.Capitano;
+import ricksciascia.u5d13.chain.Maggiore;
+import ricksciascia.u5d13.chain.Militare;
+import ricksciascia.u5d13.chain.Tenente;
 import ricksciascia.u5d13.entities.DataSource;
 import ricksciascia.u5d13.entities.Info;
 import ricksciascia.u5d13.entities.UserData;
@@ -20,7 +24,14 @@ public class U5d13Application {
         System.out.println(utenteAdattato);
         utenteAdattato.getData(infoAdattate);
         System.out.println(utenteAdattato);
+        System.out.println("**************** ES CHAIN OF RESPONSABILITY ****************");
+        Militare tenente = new Tenente();
+        Militare capitano = new Capitano();
+        Militare maggiore = new Maggiore();
+        tenente.setSuperiore(capitano);
+        capitano.setSuperiore(maggiore);
 
+        tenente.checkSalario(3000);
     }
 
 }
